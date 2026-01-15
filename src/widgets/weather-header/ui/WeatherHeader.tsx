@@ -4,7 +4,7 @@ import { GeolocationButton } from '@/features/geolocation';
 import { AddFavoriteButton } from '@/features/favorite-management';
 import { useLocationStore, type SearchResult } from '@/entities/location';
 import { getShortLocationName, cn } from '@/shared/lib/utils';
-import { getCurrentPosition } from '@/shared/lib/geolocation';
+import { getCurrentPosition, reverseGeocode } from '@/shared/lib/geolocation';
 import { toast } from '@/shared/ui';
 
 export function WeatherHeader() {
@@ -20,8 +20,9 @@ export function WeatherHeader() {
     setIsRefreshing(true);
     try {
       const result = await getCurrentPosition();
-      setGeolocationCoords(result.grid, result.latitude, result.longitude);
-      toast('위치가 업데이트되었습니다', 'success');
+      const address = await reverseGeocode(result.latitude, result.longitude);
+      setGeolocationCoords(result.grid, result.latitude, result.longitude, address || undefined);
+      toast(address ? `${address}` : '위치가 업데이트되었습니다', 'success');
     } catch {
       toast('위치를 업데이트할 수 없습니다', 'error');
     } finally {
@@ -30,15 +31,13 @@ export function WeatherHeader() {
   };
 
   const locationName = currentLocation
-    ? isUsingGeolocation
-      ? '현재 위치'
-      : getShortLocationName(currentLocation.address)
+    ? getShortLocationName(currentLocation.address)
     : '위치 선택';
 
-  const locationDetail = currentLocation && !isUsingGeolocation
-    ? getLocationDetail(currentLocation.address)
-    : isUsingGeolocation
-    ? '현재 위치 기반'
+  const locationDetail = currentLocation
+    ? isUsingGeolocation
+      ? 'GPS 기반'
+      : getLocationDetail(currentLocation.address)
     : '지역을 선택하세요';
 
   return (

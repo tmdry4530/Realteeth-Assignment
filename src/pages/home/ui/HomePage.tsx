@@ -6,7 +6,7 @@ import { DailyForecastCard } from '@/widgets/daily-forecast';
 import { FavoriteList } from '@/features/favorite-management';
 import { useLocationStore } from '@/entities/location';
 import { useWeatherData } from '@/entities/weather';
-import { getCurrentPosition } from '@/shared/lib/geolocation';
+import { getCurrentPosition, reverseGeocode } from '@/shared/lib/geolocation';
 
 export function HomePage() {
   const { currentLocation, setGeolocationCoords, resetToDefault } =
@@ -21,8 +21,9 @@ export function HomePage() {
     if (!currentLocation) {
       // Geolocation 시도
       getCurrentPosition()
-        .then((result) => {
-          setGeolocationCoords(result.grid, result.latitude, result.longitude);
+        .then(async (result) => {
+          const address = await reverseGeocode(result.latitude, result.longitude);
+          setGeolocationCoords(result.grid, result.latitude, result.longitude, address || undefined);
         })
         .catch(() => {
           // 실패 시 기본 위치 (서울) 사용
