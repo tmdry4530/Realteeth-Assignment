@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { getCurrentPosition, checkGeolocationPermission } from '@/shared/lib/geolocation';
+import { getCurrentPosition, checkGeolocationPermission, reverseGeocode } from '@/shared/lib/geolocation';
 import { useLocationStore } from '@/entities/location';
 import { cn } from '@/shared/lib/utils';
 import { toast } from '@/shared/ui';
@@ -50,10 +50,14 @@ export function GeolocationButton({
       }
 
       const result = await getCurrentPosition();
-      setGeolocationCoords(result.grid, result.latitude, result.longitude);
+
+      // 역지오코딩으로 주소 가져오기
+      const address = await reverseGeocode(result.latitude, result.longitude);
+      setGeolocationCoords(result.grid, result.latitude, result.longitude, address || undefined);
+
       setShowSuccess(true);
       onSuccess?.();
-      toast('현재 위치를 확인했습니다', 'success');
+      toast(address ? `${address}` : '현재 위치를 확인했습니다', 'success');
       setTimeout(() => setShowSuccess(false), 2000);
     } catch (error) {
       const errorMsg = (error as { message: string }).message || '위치를 가져올 수 없습니다.';

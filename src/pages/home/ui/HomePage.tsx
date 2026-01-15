@@ -38,7 +38,7 @@ export function HomePage() {
     <div className={`min-h-screen min-h-[100dvh] ${bgClass} transition-all duration-1000`}>
       <WeatherHeader />
 
-      <main className="container mx-auto px-4 py-6 space-y-4 safe-bottom">
+      <main className="max-w-[700px] mx-auto px-4 py-6 space-y-4 safe-bottom">
         {/* Favorites - horizontal scroll */}
         <div className="animate-fade-in-up stagger-1">
           <FavoriteList />
@@ -60,7 +60,7 @@ export function HomePage() {
         </div>
       </main>
 
-      <footer className="container mx-auto px-4 py-6 text-center text-white/30 text-xs safe-bottom">
+      <footer className="max-w-[700px] mx-auto px-4 py-6 text-center text-white/30 text-xs safe-bottom">
         <p>데이터 제공: 기상청</p>
       </footer>
     </div>

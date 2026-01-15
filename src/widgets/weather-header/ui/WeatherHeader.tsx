@@ -44,7 +44,7 @@ export function WeatherHeader() {
   return (
     <header className="sticky top-0 z-40 safe-top">
       <div className="backdrop-blur-xl bg-black/20 border-b border-white/10">
-        <div className="container mx-auto px-4 py-3">
+        <div className="max-w-[700px] mx-auto px-4 py-3">
           <div className="flex items-center justify-between gap-4">
             {/* Location Info */}
             <div className="flex items-center gap-3 min-w-0 flex-1">

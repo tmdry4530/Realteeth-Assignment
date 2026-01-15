@@ -9,7 +9,7 @@ interface LocationState {
   geolocationError: string | null;
 
   setCurrentLocation: (location: Location) => void;
-  setGeolocationCoords: (coords: GridCoordinate, lat: number, lon: number) => void;
+  setGeolocationCoords: (coords: GridCoordinate, lat: number, lon: number, address?: string) => void;
   setGeolocationError: (error: string | null) => void;
   resetToDefault: () => void;
 }
@@ -28,10 +28,10 @@ export const useLocationStore = create<LocationState>()(
           geolocationError: null,
         }),
 
-      setGeolocationCoords: (coords, lat, lon) =>
+      setGeolocationCoords: (coords, lat, lon, address?: string) =>
         set({
           currentLocation: {
-            address: '현재 위치',
+            address: address || '현재 위치',
             nx: coords.nx,
             ny: coords.ny,
             latitude: lat,
